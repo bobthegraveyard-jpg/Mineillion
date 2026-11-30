@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mineillion</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#101713;--panel:#1b2921;--panel2:#24372b;--line:#3c5944;--green:#79c653;--gold:#f4c85a;--text:#f0f4e9;--muted:#a9b9a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34513b 0,#17251c 45%,#0d140f 100%);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}.wrap{max-width:1080px;margin:auto;padding:28px 30px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{font:18px 'Press Start 2P',monospace;color:#b6f18b;text-shadow:3px 3px #294d27;line-height:1.7}.tag{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.panel{background:linear-gradient(180deg,rgba(36,55,43,.97),rgba(22,34,27,.98));border:2px solid var(--line);box-shadow:0 12px 0 #0a100c,0 20px 45px #0006;border-radius:10px;padding:28px}
+.hero{text-align:center;padding:42px 28px}.pickaxe{font-size:64px;filter:drop-shadow(0 7px 0 #111)}h1{font:clamp(24px,4vw,42px) 'Press Start 2P',monospace;color:#c6f6a1;line-height:1.5;margin:12px 0 16px;text-shadow:4px 4px #2b542c}.subtitle{color:#c1d0bd;max-width:620px;margin:0 auto 26px;line-height:1.7}
+.btn{border:0;border-bottom:5px solid #386b31;background:var(--green);color:#10200e;font-weight:800;padding:15px 24px;border-radius:6px;cursor:pointer;transition:.12s}.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}.btn:active{transform:translateY(2px);border-bottom-width:2px}.btn.secondary{background:#344b3a;color:#edf6e8;border-color:#1d3022}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat{background:#142119;border:1px solid #38533e;border-radius:7px;padding:15px;text-align:center}.stat b{display:block;color:#c7ef9e;font-size:20px;margin-bottom:6px}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.gamehead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.chip{background:#132017;border:1px solid #3c5944;border-radius:6px;padding:10px 13px;color:#d6e8d0;font-weight:700;font-size:13px}.meter{height:12px;background:#101a13;border:1px solid #3c5944;border-radius:20px;overflow:hidden;margin:14px 0 25px}.meter>div{height:100%;background:linear-gradient(90deg,#5da947,#b3e36e);width:0%;transition:width .4s}
+.question{font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.3;margin:12px 0 10px}.hint{color:var(--muted);font-size:14px;margin-bottom:22px}.answer{width:100%;background:#101a14;border:2px solid #49634d;border-radius:7px;padding:17px;color:white;font-size:18px;outline:none}.answer:focus{border-color:#a6df79;box-shadow:0 0 0 3px #8bcf5930}.row{display:flex;gap:12px;margin-top:14px}.row .btn{flex:1}.feedback{min-height:30px;margin-top:16px;font-weight:700}.rarity{display:inline-block;border-radius:4px;padding:5px 9px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.common{background:#63716b;color:white}.uncommon{background:#388c55;color:white}.rare{background:#367eb7;color:white}.epic{background:#8957bd;color:white}.legendary{background:#bd8a27;color:#171207}
+.depthscene{height:155px;border:2px solid #415b45;border-radius:7px;margin:24px 0 18px;position:relative;overflow:hidden;background:linear-gradient(#263d2d 0 17%,#6b5036 17% 29%,#51402e 29% 48%,#343c37 48% 70%,#202c29 70%);image-rendering:pixelated}.layer{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 24px,#0002 25px 27px),repeating-linear-gradient(90deg,transparent 0 42px,#0002 43px 45px)}.miner{position:absolute;left:50%;top:9px;transform:translateX(-50%);font-size:32px;text-shadow:2px 3px #111}.ore{position:absolute;font-size:24px;bottom:18px;left:18%;opacity:.9}.ore.two{left:78%;bottom:55px}
+.results{text-align:center}.bigdepth{font:28px 'Press Start 2P',monospace;color:#c6f6a1;margin:18px 0}.answerlist{text-align:left;margin:20px auto;max-width:700px}.answeritem{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #3b5140;padding:12px 2px;font-size:13px}.hidden{display:none}.foot{text-align:center;color:#78907b;font-size:11px;margin-top:22px}
+@media(max-width:650px){.wrap{padding:18px 12px}.panel{padding:18px}.stats{grid-template-columns:1fr}.top{align-items:flex-start;gap:10px;flex-direction:column}.gamehead{flex-wrap:wrap}.row{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">MINEILLION</div><div class="tag">Think rare. Dig deep.</div></header>
+<section id="home" class="panel hero">
+<div class="pickaxe">⛏️</div><h1>MINEILLION</h1>
+<p class="subtitle">Seven questions stand between you and the deepest depths. Find a correct answer, choose the rarer one, and dig your way through the Overworld.</p>
+<button class="btn" id="start">START MINING</button>
+<div class="stats"><div class="stat"><b>7</b><span>Questions per run</span></div><div class="stat"><b>25s</b><span>Per question</span></div><div class="stat"><b>5</b><span>Rarity tiers</span></div></div>
+</section>
+<section id="game" class="panel hidden">
+<div class="gamehead"><div class="chip" id="round">QUESTION 1 / 7</div><div class="chip" id="timer">⏱ 25s</div><div class="chip" id="depth">⛏ 0m dug</div></div>
+<div class="meter"><div id="progress"></div></div>
+<div class="depthscene"><div class="layer"></div><div class="miner">🧑‍🌾</div><div class="ore">🪨</div><div class="ore two">💎</div></div>
+<div class="tag" id="category">MINECRAFT</div><div class="question" id="prompt">Name a Minecraft mob that can fly.</div>
+<div class="hint">Enter one answer. Specific answers can earn more depth.</div>
+<input class="answer" id="answer" autocomplete="off" placeholder="Type your answer..." maxlength="60">
+<div class="row"><button class="btn" id="submit">LOCK IN ANSWER</button><button class="btn secondary" id="skip">SKIP</button></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+</section>
+<section id="results" class="panel results hidden">
+<div class="pickaxe">🏆</div><h1>RUN COMPLETE</h1><div class="tag">YOUR FINAL DEPTH</div><div class="bigdepth" id="finaldepth">0m</div><p id="summary" class="subtitle"></p>
+<div class="answerlist" id="history"></div><button class="btn" id="again">MINE AGAIN</button>
+</section>
+<div class="foot">MINEILLION · An original trivia digging game · All gameplay runs offline</div>
+</div>
+<script>
+const questions=[
+{c:"MINECRAFT",q:"Name a hostile mob that can teleport.",a:{"Enderman":"common","Shulker":"rare"}},
+{c:"MINECRAFT",q:"Name an ore found in the Overworld.",a:{"Coal":"common","Iron":"common","Copper":"uncommon","Gold":"rare","Diamond":"epic","Emerald":"legendary","Redstone":"uncommon","Lapis lazuli":"rare"}},
+{c:"GENERAL KNOWLEDGE",q:"Name something that can tell time.",a:{"Clock":"common","Watch":"common","Sundial":"uncommon","Atomic clock":"legendary","Hourglass":"rare","Stopwatch":"uncommon"}},
+{c:"MINECRAFT",q:"Name a biome in Minecraft.",a:{"Plains":"common","Desert":"common","Forest":"common","Mushroom fields":"epic","Badlands":"rare","Cherry grove":"uncommon","Deep dark":"legendary","Ice spikes":"rare"}},
+{c:"GENERAL KNOWLEDGE",q:"Name an animal that can glide.",a:{"Flying squirrel":"uncommon","Sugar glider":"rare","Colugo":"legendary","Flying fish":"rare","Flying fox":"uncommon"}},
+{c:"MINECRAFT",q:"Name an item used to brew a potion.",a:{"Nether wart":"uncommon","Blaze powder":"common","Ghast tear":"rare","Phantom membrane":"epic","Magma cream":"uncommon","Dragon breath":"legendary","Spider eye":"common"}},
+{c:"GENERAL KNOWLEDGE",q:"Name a naturally occurring mineral.",a:{"Quartz":"common","Calcite":"uncommon","Fluorite":"rare","Bismuth":"epic","Benitoite":"legendary","Diamond":"common","Gypsum":"uncommon"}},
+{c:"MINECRAFT",q:"Name a structure that can generate in the Overworld.",a:{"Village":"common","Pillager outpost":"uncommon","Woodland mansion":"rare","Ancient city":"epic","Trial chambers":"rare","Stronghold":"epic","Igloo":"uncommon"}},
+{c:"GENERAL KNOWLEDGE",q:"Name a language that uses a non-Latin writing system.",a:{"Japanese":"common","Arabic":"common","Korean":"uncommon","Georgian":"rare","Amharic":"epic","Mongolian":"rare","Burmese":"uncommon"}},
+{c:"MINECRAFT",q:"Name a redstone component.",a:{"Lever":"common","Repeater":"uncommon","Comparator":"rare","Target block":"uncommon","Calibrated sculk sensor":"legendary","Observer":"rare","Daylight detector":"epic"}},
+{c:"GENERAL KNOWLEDGE",q:"Name a planet or dwarf planet in our Solar System.",a:{"Mars":"common","Venus":"common","Neptune":"uncommon","Uranus":"rare","Pluto":"uncommon","Ceres":"epic","Eris":"legendary","Mercury":"common"}},
+{c:"MINECRAFT",q:"Name a mob that can be found in the Nether.",a:{"Ghast":"uncommon","Piglin":"common","Strider":"rare","Hoglin":"uncommon","Zoglin":"epic","Wither skeleton":"rare","Magma cube":"common"}},
+{c:"GENERAL KNOWLEDGE",q:"Name a gemstone.",a:{"Ruby":"common","Sapphire":"common","Opal":"uncommon","Tanzanite":"rare","Alexandrite":"epic","Painite":"legendary","Peridot":"uncommon"}},
+{c:"MINECRAFT",q:"Name something that can be enchanted.",a:{"Sword":"common","Pickaxe":"common","Trident":"rare","Elytra":"epic","Fishing rod":"uncommon","Shield":"uncommon","Mace":"legendary"}},
+{c:"GENERAL KNOWLEDGE",q:"Name an instrument with strings.",a:{"Guitar":"common","Violin":"common","Cello":"uncommon","Harp":"rare","Hurdy-gurdy":"legendary","Mandolin":"uncommon","Erhu":"epic"}}
+];
+const tiers={common:{m:12,label:"Common"},uncommon:{m:28,label:"Uncommon"},rare:{m:55,label:"Rare"},epic:{m:95,label:"Epic"},legendary:{m:160,label:"Legendary"}};
+let deck=[],index=0,total=0,history=[],time=25,tick=null,locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){deck=shuffle(questions).slice(0,7);index=0;total=0;history=[];$("home").classList.add("hidden");$("results").classList.add("hidden");$("game").classList.remove("hidden");showQuestion()}
+function showQuestion(){locked=false;time=25;$("answer").value="";$("feedback").textContent="";$("round").textContent="QUESTION "+(index+1)+" / 7";$("depth").textContent="⛏ "+total+"m dug";$("progress").style.width=(index/7*100)+"%";$("category").textContent=deck[index].c;$("prompt").textContent=deck[index].q;$("timer").textContent="⏱ 25s";$("answer").focus();clearInterval(tick);tick=setInterval(()=>{time--;$("timer").textContent="⏱ "+time+"s";if(time<=0)finishAnswer("",true)},1000)}
+function normal(s){return s.toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ")}
+function finishAnswer(raw,timeout=false){if(locked)return;locked=true;clearInterval(tick);let found=null,canonical="";const map=deck[index].a;for(const [name,tier] of Object.entries(map)){if(normal(name)===normal(raw)){found=tier;canonical=name;break}}
+if(found){const points=tiers[found].m;total+=points;history.push({q:deck[index].q,a:canonical,tier:found,points});$("feedback").innerHTML=' <span class="rarity '+found+'">'+tiers[found].label+'</span> Correct! +'+points+'m';}
+else{history.push({q:deck[index].q,a:raw||"No answer",tier:"",points:0});$("feedback").textContent=timeout?"Time's up — no depth this round.":"Not in this prototype's accepted answer list — no depth this round."}
+$("depth").textContent="⛏ "+total+"m dug";$("progress").style.width=((index+1)/7*100)+"%";$("submit").disabled=true;$("skip").disabled=true;setTimeout(()=>{index++;if(index<7){$("submit").disabled=false;$("skip").disabled=false;showQuestion()}else endGame()},1150)}
+function endGame(){clearInterval(tick);$("game").classList.add("hidden");$("results").classList.remove("hidden");$("finaldepth").textContent=total+"m";const best=history.reduce((a,b)=>Math.max(a,b.points),0);$("summary").textContent="You answered "+history.filter(x=>x.points>0).length+" of 7 questions correctly. Your deepest single strike was "+best+"m."; $("history").innerHTML=history.map((h,i)=>'<div class="answeritem"><span><b>'+(i+1)+'. '+h.q+'</b><br><span style="color:#a9b9a8">'+h.a+'</span></span><span>'+(h.tier?'<span class="rarity '+h.tier+'">'+tiers[h.tier].label+'</span>':'—')+' <b>+'+h.points+'m</b></span></div>').join("")}
+$("start").onclick=start;$("again").onclick=start;$("submit").onclick=()=>finishAnswer($("answer").value);$("skip").onclick=()=>finishAnswer("");$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")finishAnswer($("answer").value)});
+</script>
+</body>
+</html>
